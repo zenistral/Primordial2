@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [Primordial.jar]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The version comes from the jar, so a new release only needs a new jar.
+      - run: |
+          version=$(unzip -p Primordial.jar fabric.mod.json | jq -er .version)
+          gh release create "v$version" Primordial.jar --target "$GITHUB_SHA" --title "Primordial $version" --notes "For Minecraft Java 26.3 with Fabric. Put Primordial.jar in your mods folder and remove the older one."
+        env:
+          GH_TOKEN: ${{ github.token }}
