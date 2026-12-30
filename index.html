@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primordial client</title>
+<meta name="claude:search" content="Website for Primordial, a client-side visual mod for Minecraft Java 26.3. The top of the page is a live, full-screen sky from the mod: pick one of twelve and drag to look around. Further down you click a floor to cast landing effects, browse wing pictures, see the menu and read the install steps. Dark, with a rose hourglass logo.">
+<meta name="description" content="Primordial is a client-side visual mod for Minecraft Java 26.3: living skies, wings, landing effects and an in-world menu.">
+<link rel="icon" href="img/emblem.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600&family=Noto+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#top" aria-label="Primordial, back to top"><svg id="glass" viewBox="0 0 56 99" aria-hidden="true"></svg><img src="img/wordmark.svg" alt="primordial" width="118" height="28"></a>
+  <nav aria-label="Sections"><a href="#landing">Effects</a><a href="#wings">Wings</a><a href="#menu">Menu</a><a href="#install">Install</a></nav>
+</header>
+
+<main id="top">
+<section id="hero">
+  <canvas id="sky" aria-label="A moving sky from the mod. Drag to look around."></canvas>
+  <svg id="hills" aria-hidden="true"></svg>
+  <div class="intro">
+    <h1>Change how Minecraft looks</h1>
+    <p>Primordial is a client-side visual mod for Minecraft Java 26.3. This sky is one of its twelve, running live.</p>
+    <div class="get"><a class="button" href="https://github.com/zenistral/Primordial2/releases/latest/download/Primordial.jar">Download</a><a href="#install">How to install</a></div>
+  </div>
+  <div id="skies" role="group" aria-label="Choose a sky"></div>
+</section>
+
+<section id="landing">
+  <div class="wide head">
+    <h2>Jump &amp; Land</h2>
+    <p>Pick an effect, then click or tap the ground. In game it plays wherever you land.</p>
+  </div>
+  <canvas id="floor" aria-label="Ground that plays the chosen landing effect where you click"></canvas>
+  <div id="casts" class="wide" role="group" aria-label="Choose a landing effect"></div>
+</section>
+
+<section id="wings">
+  <div class="wide head">
+    <h2>Wings</h2>
+    <p>Six of the nine shapes, photographed in game. Auras, capes, headwear, companions and trails sit beside them on the Cosmetics screen.</p>
+    <div class="arrows"><button id="prev" aria-label="Previous wings">←</button><button id="next" aria-label="Next wings">→</button></div>
+  </div>
+  <div id="rail" tabindex="0" role="region" aria-label="Wing pictures"></div>
+</section>
+
+<section id="menu">
+  <div class="wide split">
+    <div>
+      <h2>A menu that stands in the world</h2>
+      <p>Press Right Shift and it opens in front of you. You can keep walking while it is up, and aim at it to click.</p>
+    </div>
+    <figure id="tilt"><img src="img/menu-3d.jpg" width="1600" height="1158" alt="The Primordial menu floating above a glowing circle on the ground at night" loading="lazy"></figure>
+  </div>
+  <div class="wide split flip">
+    <div>
+      <h2>Or a compact window</h2>
+      <p id="note" aria-live="polite"></p>
+      <div id="tabs" role="group" aria-label="Choose a menu page"></div>
+    </div>
+    <figure id="panes"></figure>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wide">
+    <h2>Install</h2>
+    <ol>
+      <li><h3>Set up Fabric</h3><p>Make a Minecraft Java 26.3 instance with <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 or later. It runs on Java 25.</p></li>
+      <li><h3>Add two files</h3><p>Put <a href="https://github.com/zenistral/Primordial2/releases/latest/download/Primordial.jar">Primordial.jar</a> and <a href="https://modrinth.com/mod/fabric-api/versions?g=26.3">Fabric API for 26.3</a> in the instance’s <code>mods</code> folder.</p></li>
+      <li><h3>Press Right Shift</h3><p>It opens the menu on the title screen or in a world. You can change the key in Controls.</p></li>
+    </ol>
+    <p class="fine">Primordial only changes your own screen. Other players do not see your effects.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wide"><img src="img/wordmark.svg" alt="primordial" width="152" height="36"><p>Version 0.12.70. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></div></footer>
+
+<script src="shaders.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
